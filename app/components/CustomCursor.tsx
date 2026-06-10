@@ -4,53 +4,42 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 export function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const cursorDotRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const cursor = cursorRef.current;
-    const dot = cursorDotRef.current;
-    if (!cursor || !dot) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!dot || !ring) return;
 
-    const moveCursor = (e: MouseEvent) => {
-      gsap.to(cursor, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.08,
-        ease: "power2.out",
-      });
-      gsap.to(dot, {
-        x: e.clientX,
-        y: e.clientY,
-        duration: 0.02,
-        ease: "none",
-      });
+    const move = (e: MouseEvent) => {
+      gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.5, ease: "power3.out" });
+      gsap.to(ring, { x: e.clientX, y: e.clientY, duration: 0.12, ease: "power2.out" });
     };
 
-    const handleMouseEnter = () => {
-      gsap.to(cursor, { scale: 2, duration: 0.2 });
+    const onEnter = () => {
       gsap.to(dot, { scale: 0, duration: 0.2 });
+      gsap.to(ring, { scale: 1.8, duration: 0.35, ease: "power3.out" });
     };
 
-    const handleMouseLeave = () => {
-      gsap.to(cursor, { scale: 1, duration: 0.2 });
+    const onLeave = () => {
       gsap.to(dot, { scale: 1, duration: 0.2 });
+      gsap.to(ring, { scale: 1, duration: 0.35, ease: "power3.out" });
     };
 
-    window.addEventListener("mousemove", moveCursor);
+    window.addEventListener("mousemove", move);
 
-    // Add hover effects to interactive elements
-    const interactiveElements = document.querySelectorAll("a, button, [data-cursor-hover]");
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", handleMouseEnter);
-      el.addEventListener("mouseleave", handleMouseLeave);
+    const els = document.querySelectorAll("a, button, [data-cursor-hover]");
+    els.forEach((el) => {
+      el.addEventListener("mouseenter", onEnter);
+      el.addEventListener("mouseleave", onLeave);
     });
 
     return () => {
-      window.removeEventListener("mousemove", moveCursor);
-      interactiveElements.forEach((el) => {
-        el.removeEventListener("mouseenter", handleMouseEnter);
-        el.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("mousemove", move);
+      els.forEach((el) => {
+        el.removeEventListener("mouseenter", onEnter);
+        el.removeEventListener("mouseleave", onLeave);
       });
     };
   }, []);
@@ -58,18 +47,19 @@ export function CustomCursor() {
   return (
     <>
       <div
-        ref={cursorRef}
-        className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[9999] mix-blend-difference hidden md:block"
+        ref={ringRef}
+        className="fixed top-0 left-0 w-10 h-10 pointer-events-none z-[9999] hidden md:flex items-center justify-center"
         style={{ transform: "translate(-50%, -50%)" }}
       >
-        <div className="w-full h-full rounded-full border-2 border-white/80" />
+        <div className="w-full h-full rounded-full border-2 border-[#c9a96e]/50" />
       </div>
+
       <div
-        ref={cursorDotRef}
+        ref={dotRef}
         className="fixed top-0 left-0 w-1 h-1 pointer-events-none z-[9999] hidden md:block"
         style={{ transform: "translate(-50%, -50%)" }}
       >
-        <div className="w-full h-full rounded-full bg-white" />
+        <div className="w-full h-full rounded-full bg-[#c9a96e]" />
       </div>
     </>
   );

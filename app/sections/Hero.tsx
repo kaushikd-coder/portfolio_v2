@@ -2,53 +2,37 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ArrowDown, Code2, Terminal, Sparkles } from "lucide-react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ParallaxLayer } from "../components/ParallaxLayer";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
+  const bgTextRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({ delay: 2 });
 
-      tl.fromTo(
-        ".hero-badge",
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
-      )
-        .fromTo(
-          ".hero-title",
-          { y: 50, opacity: 0, rotateX: 45 },
-          { y: 0, opacity: 1, rotateX: 0, duration: 1, ease: "power3.out" },
-          "-=0.5"
-        )
-        .fromTo(
-          ".hero-subtitle",
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-          "-=0.6"
-        )
-        .fromTo(
-          ".hero-cta",
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-          "-=0.4"
-        )
-        .fromTo(
-          ".hero-stats",
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power3.out" },
-          "-=0.3"
-        );
+      tl.fromTo(".hero-line", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: "power4.out" })
+        .fromTo(".hero-meta", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out" }, "-=0.6")
+        .fromTo(".hero-cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, "-=0.4")
+        .fromTo(".hero-scroll", { opacity: 0 }, { opacity: 1, duration: 0.8 }, "-=0.2");
 
-      // Floating animation for decorative elements
-      gsap.to(".float-element", {
-        y: -10,
-        duration: 2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
+      if (bgTextRef.current) {
+        gsap.to(bgTextRef.current, {
+          y: 200,
+          ease: "none",
+          scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1.5 },
+        });
+      }
+
+      gsap.to(".hero-content", {
+        y: -80,
+        opacity: 0.3,
+        ease: "none",
+        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1 },
       });
     }, heroRef);
 
@@ -59,76 +43,78 @@ export function Hero() {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-screen flex items-center justify-center section-padding overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-end pb-20 md:pb-28 section-padding overflow-hidden"
     >
-      {/* Decorative floating elements */}
-      <div className="float-element absolute top-20 left-10 md:left-20 text-blue-500/20">
-        <Code2 size={60} />
-      </div>
-      <div className="float-element absolute bottom-32 right-10 md:right-20 text-cyan-500/20">
-        <Terminal size={50} />
-      </div>
-      <div className="float-element absolute top-40 right-20 md:right-40 text-emerald-500/20">
-        <Sparkles size={40} />
+      <ParallaxLayer speed={40} direction="down" className="absolute top-32 right-0 md:right-20">
+        <div className="w-64 h-64 md:w-96 md:h-96 rounded-full bg-[#7c6aed]/[0.04] blur-3xl" />
+      </ParallaxLayer>
+
+      <div ref={bgTextRef} className="parallax-bg-text top-1/4 -left-10 md:left-10">
+        ENGINEER
       </div>
 
-      <div ref={textRef} className="relative z-10 max-w-4xl mx-auto text-center">
-        <div className="hero-badge inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-sm font-medium text-white/80">
-            Available for opportunities
-          </span>
+      <div className="hero-content relative z-10 max-w-7xl mx-auto w-full">
+        <div className="hero-meta flex items-center gap-6 mb-8 md:mb-12">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="text-[10px] uppercase tracking-[0.35em] text-white/40 font-mono">
+              Available Worldwide
+            </span>
+          </div>
+          <div className="h-px flex-1 max-w-[120px] bg-gradient-to-r from-[#c9a96e]/30 to-transparent" />
+          <span className="text-[10px] font-mono text-white/20">2026</span>
         </div>
 
-        <h1 className="hero-title text-5xl md:text-7xl lg:text-8xl font-bold font-[family-name:var(--font-space)] leading-tight mb-6">
-          <span className="block text-white">Kaushik Das</span>
-          <span className="block text-gradient mt-2">Full Stack Engineer</span>
+        <h1 className="mb-8 md:mb-12">
+          <span className="hero-line block text-[clamp(3.5rem,12vw,10rem)] font-[family-name:var(--font-display)] leading-[0.9] text-[#f5f0e8]">
+            Kaushik
+          </span>
+          <span className="hero-line block text-[clamp(3.5rem,12vw,10rem)] font-[family-name:var(--font-display)] italic leading-[0.9] text-shimmer">
+            Das
+          </span>
         </h1>
 
-        <p className="hero-subtitle text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
-          I architect scalable web applications from frontend to backend. 
-          Specializing in React ecosystems, Node.js microservices, and immersive 3D web experiences.
-        </p>
-
-        <div className="hero-cta flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <a
-            href="#projects"
-            className="px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all hover:scale-105 glow"
-            data-cursor-hover
-          >
-            View My Work
-          </a>
-          <a
-            href="#contact"
-            className="px-8 py-4 rounded-full glass text-white font-semibold hover:bg-white/10 transition-all hover:scale-105"
-            data-cursor-hover
-          >
-            Get In Touch
-          </a>
-        </div>
-
-        <div className="grid grid-cols-3 gap-8 max-w-lg mx-auto">
-          <div className="hero-stats text-center">
-            <div className="text-3xl md:text-4xl font-bold text-gradient">3+</div>
-            <div className="text-sm text-white/50 mt-1">Years Exp.</div>
+        <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-end">
+          <div className="md:col-span-7">
+            <p className="hero-line text-lg md:text-xl text-white/40 leading-relaxed max-w-xl font-light">
+              Full Stack Engineer crafting cinematic digital experiences —
+              from immersive frontends to bulletproof backend architectures.
+            </p>
           </div>
-          <div className="hero-stats text-center">
-            <div className="text-3xl md:text-4xl font-bold text-gradient">15+</div>
-            <div className="text-sm text-white/50 mt-1">Projects</div>
-          </div>
-          <div className="hero-stats text-center">
-            <div className="text-3xl md:text-4xl font-bold text-gradient">9.68</div>
-            <div className="text-sm text-white/50 mt-1">CGPA</div>
+
+          <div className="md:col-span-5 flex flex-col gap-6">
+            <div className="hero-meta grid grid-cols-3 gap-4 border-t border-white/[0.06] pt-6">
+              {[
+                { val: "3+", label: "Years" },
+                { val: "15+", label: "Projects" },
+                { val: "9.68", label: "CGPA" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <div className="text-2xl md:text-3xl font-[family-name:var(--font-display)] text-[#c9a96e]">{s.val}</div>
+                  <div className="text-[10px] uppercase tracking-widest text-white/25 mt-1">{s.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="hero-cta flex flex-wrap gap-4">
+              <a href="#projects" className="btn-cinema-primary" data-cursor-hover data-cursor-text="Explore">
+                <span className="relative z-10">View Work</span>
+              </a>
+              <a href="#contact" className="btn-cinema" data-cursor-hover data-cursor-text="Connect">
+                <span className="relative z-10">Get in Touch</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <a
         href="#about"
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 hover:text-white transition-colors animate-bounce"
+        className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-white/20 hover:text-[#c9a96e]/60 transition-colors"
         data-cursor-hover
       >
-        <ArrowDown size={24} />
+        <span className="text-[9px] uppercase tracking-[0.4em] font-mono">Scroll</span>
+        <div className="w-px h-12 bg-gradient-to-b from-[#c9a96e]/40 to-transparent animate-pulse" />
       </a>
     </section>
   );

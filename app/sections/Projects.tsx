@@ -1,51 +1,56 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ExternalLink, Layers, Box, Database, Sparkles } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { GitHubIcon } from "../components/SocialIcons";
+import { SectionHeader } from "../components/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
   {
-    title: "Spa Booking Management System",
+    title: "Spa Booking Management",
+    subtitle: "Real-time scheduling platform",
     description:
-      "A scalable booking platform enabling real-time appointment scheduling with therapists. Features dynamic slot management, calendar integration, and seamless frontend-backend synchronization.",
-    tech: ["React", "Node.js", "MongoDB", "Redux Toolkit", "Tailwind"],
-    icon: <Layers size={32} />,
-    color: "from-blue-500 to-cyan-500",
+      "Scalable booking platform with dynamic slot management, calendar integration, and seamless frontend-backend synchronization.",
+    tech: ["React", "Node.js", "MongoDB", "Redux", "Tailwind"],
+    accent: "#c9a96e",
+    num: "01",
     github: "#",
     live: "#",
   },
   {
-    title: "Microfrontend Architecture Platform",
+    title: "Microfrontend Platform",
+    subtitle: "Module Federation architecture",
     description:
-      "Led the development of a modular frontend architecture using Module Federation. Enabled independent deployment cycles and improved scalability across multiple teams.",
-    tech: ["React", "TypeScript", "Webpack", "Module Federation", "Redux"],
-    icon: <Box size={32} />,
-    color: "from-purple-500 to-pink-500",
+      "Modular frontend architecture enabling independent deployment cycles and improved scalability across multiple teams.",
+    tech: ["React", "TypeScript", "Webpack", "Module Federation"],
+    accent: "#7c6aed",
+    num: "02",
     github: "#",
     live: "#",
   },
   {
-    title: "Vendor Integration & Monitoring System",
+    title: "Vendor Integration System",
+    subtitle: "Enterprise monitoring",
     description:
-      "Designed scalable integration workflows for third-party vendors. Built monitoring dashboards to track performance, reliability, and operational efficiency.",
-    tech: ["NestJS", "Node.js", "TypeScript", "Jest", "MongoDB"],
-    icon: <Database size={32} />,
-    color: "from-emerald-500 to-teal-500",
+      "Scalable integration workflows for third-party vendors with monitoring dashboards for performance and reliability.",
+    tech: ["NestJS", "Node.js", "TypeScript", "Jest"],
+    accent: "#5eead4",
+    num: "03",
     github: "#",
     live: "#",
   },
   {
     title: "3D Portfolio Experience",
+    subtitle: "Immersive web narrative",
     description:
-      "An immersive portfolio website featuring Three.js particle systems, GSAP scroll animations, and interactive 3D elements. Built with Next.js 15 and modern web technologies.",
-    tech: ["Next.js", "Three.js", "GSAP", "Tailwind", "Redux"],
-    icon: <Sparkles size={32} />,
-    color: "from-amber-500 to-orange-500",
+      "Cinematic portfolio with Three.js particle systems, GSAP scroll animations, and interactive 3D elements.",
+    tech: ["Next.js", "Three.js", "GSAP", "Tailwind"],
+    accent: "#f0abfc",
+    num: "04",
     github: "#",
     live: "#",
   },
@@ -53,108 +58,124 @@ const projects = [
 
 export function Projects() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".project-card",
-        { y: 60, opacity: 0, rotateX: 10 },
-        {
-          y: 0,
-          opacity: 1,
-          rotateX: 0,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 60%",
-            toggleActions: "play none none reverse",
-          },
+      const panels = gsap.utils.toArray<HTMLElement>(".project-panel");
+
+      panels.forEach((panel) => {
+        const image = panel.querySelector(".project-visual");
+        const content = panel.querySelector(".project-content");
+
+        gsap.fromTo(
+          content,
+          { y: 80, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: panel, start: "top 75%", toggleActions: "play none none reverse" },
+          }
+        );
+
+        if (image) {
+          gsap.fromTo(
+            image,
+            { scale: 1.2, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 1.4,
+              ease: "power3.out",
+              scrollTrigger: { trigger: panel, start: "top 80%", toggleActions: "play none none reverse" },
+            }
+          );
+
+          gsap.to(image, {
+            y: -60,
+            ease: "none",
+            scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom top", scrub: 1.5 },
+          });
         }
-      );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="projects"
-      className="section-padding py-24 md:py-32"
-    >
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-16">
-          <h2 className="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">
-            Featured Work
-          </h2>
-          <h3 className="text-3xl md:text-5xl font-bold font-[family-name:var(--font-space)] text-white mb-6">
-            Projects that <span className="text-gradient">define me</span>
-          </h3>
-          <p className="text-white/60 max-w-2xl">
-            A selection of projects showcasing my expertise in full-stack development,
-            from enterprise booking systems to cutting-edge 3D web experiences.
-          </p>
-        </div>
+    <section ref={sectionRef} id="projects" className="section-padding py-32 md:py-48">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader
+          number="04"
+          label="Selected Work"
+          title="Projects that"
+          highlight="leave a mark"
+          description="Enterprise systems and immersive experiences — each built to solve real problems at scale."
+        />
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
+        <div className="space-y-32 md:space-y-48">
+          {projects.map((project, i) => (
             <div
-              key={index}
-              className="project-card group relative glass rounded-2xl overflow-hidden hover:bg-white/10 transition-all duration-500"
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              style={{
-                transform: hoveredIndex === index ? "translateY(-8px)" : "translateY(0)",
-                transition: "transform 0.3s ease",
-              }}
+              key={project.title}
+              className={`project-panel grid lg:grid-cols-2 gap-8 lg:gap-16 items-center ${
+                i % 2 === 1 ? "lg:direction-rtl" : ""
+              }`}
             >
-              {/* Gradient border effect */}
-              <div
-                className={`absolute inset-0 bg-gradient-to-r ${project.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}
-              />
-
-              <div className="relative p-6 md:p-8">
-                <div className="flex items-start justify-between mb-6">
+              <div className={`project-visual relative ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                <div
+                  className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/[0.06]"
+                  style={{ background: `linear-gradient(135deg, ${project.accent}08, transparent 60%)` }}
+                >
                   <div
-                    className={`p-3 rounded-xl bg-gradient-to-r ${project.color} text-white`}
-                  >
-                    {project.icon}
+                    className="absolute inset-0 opacity-20"
+                    style={{
+                      background: `radial-gradient(circle at 30% 40%, ${project.accent}40, transparent 60%)`,
+                    }}
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span
+                      className="text-[8rem] md:text-[12rem] font-[family-name:var(--font-display)] leading-none opacity-[0.06]"
+                      style={{ color: project.accent }}
+                    >
+                      {project.num}
+                    </span>
                   </div>
-                  <div className="flex gap-3">
-                    <a
-                      href={project.github}
-                      className="text-white/50 hover:text-white transition-colors"
-                      data-cursor-hover
-                    >
-                      <GitHubIcon size={20} />
-                    </a>
-                    <a
-                      href={project.live}
-                      className="text-white/50 hover:text-white transition-colors"
-                      data-cursor-hover
-                    >
-                      <ExternalLink size={20} />
-                    </a>
+                  <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                    <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest">
+                      {project.subtitle}
+                    </span>
+                    <div className="flex gap-3">
+                      <a href={project.github} className="text-white/30 hover:text-white transition-colors" data-cursor-hover>
+                        <GitHubIcon size={18} />
+                      </a>
+                      <a href={project.live} className="text-white/30 hover:text-white transition-colors" data-cursor-hover>
+                        <ExternalLink size={18} />
+                      </a>
+                    </div>
                   </div>
                 </div>
+              </div>
 
-                <h4 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
+              <div className={`project-content ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+                <span
+                  className="text-[10px] font-mono uppercase tracking-[0.3em] mb-4 block"
+                  style={{ color: `${project.accent}99` }}
+                >
+                  Project {project.num}
+                </span>
+                <h3 className="text-3xl md:text-5xl font-[family-name:var(--font-display)] text-[#f5f0e8] mb-4 leading-tight">
                   {project.title}
-                </h4>
-                <p className="text-white/60 text-sm leading-relaxed mb-6">
-                  {project.description}
-                </p>
-
+                </h3>
+                <p className="text-white/40 leading-relaxed mb-8 max-w-md">{project.description}</p>
                 <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
+                  {project.tech.map((t) => (
                     <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-md text-xs font-medium bg-white/5 text-white/70 border border-white/10"
+                      key={t}
+                      className="px-3 py-1.5 text-[10px] uppercase tracking-wider font-mono text-white/30 border border-white/[0.06] rounded-full hover:border-white/15 transition-colors"
                     >
-                      {tech}
+                      {t}
                     </span>
                   ))}
                 </div>
