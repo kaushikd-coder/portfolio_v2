@@ -3,124 +3,112 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MapPin, GraduationCap, Award, Zap } from "lucide-react";
+import { SectionHeader } from "../components/SectionHeader";
+import { ParallaxLayer } from "../components/ParallaxLayer";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const highlights = [
+  { label: "Location", value: "Tripura, India", sub: "Remote Worldwide" },
+  { label: "Education", value: "B.Tech CSE", sub: "Chitkara University · 9.68 CGPA" },
+  { label: "Certification", value: "CockroachDB", sub: "Frontend Foundations" },
+  { label: "Specialty", value: "Full Stack", sub: "React · Node · 3D Web" },
+];
+
 export function About() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".about-content",
-        { x: -50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".about-card",
-        { y: 30, opacity: 0 },
+        ".about-reveal",
+        { y: 60, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
+          duration: 1,
+          stagger: 0.12,
           ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".about-grid",
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
+          scrollTrigger: { trigger: sectionRef.current, start: "top 70%", toggleActions: "play none none reverse" },
         }
       );
+
+      if (stickyRef.current && contentRef.current) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          pin: stickyRef.current,
+          pinSpacing: false,
+        });
+
+        gsap.to(contentRef.current, {
+          y: -100,
+          ease: "none",
+          scrollTrigger: { trigger: sectionRef.current, start: "top bottom", end: "bottom top", scrub: 1.5 },
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const highlights = [
-    {
-      icon: <MapPin size={20} />,
-      label: "Location",
-      value: "Tripura, India (Remote)",
-    },
-    {
-      icon: <GraduationCap size={20} />,
-      label: "Education",
-      value: "B.Tech CSE, Chitkara University (9.68 CGPA)",
-    },
-    {
-      icon: <Award size={20} />,
-      label: "Certification",
-      value: "CockroachDB, Frontend Foundations",
-    },
-    {
-      icon: <Zap size={20} />,
-      label: "Focus",
-      value: "Scalable Systems & 3D Web",
-    },
-  ];
-
   return (
-    <section
-      ref={sectionRef}
-      id="about"
-      className="section-padding py-24 md:py-32"
-    >
-      <div className="max-w-6xl mx-auto">
-        <div className="about-content mb-16">
-          <h2 className="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-4">
-            About Me
-          </h2>
-          <h3 className="text-3xl md:text-5xl font-bold font-[family-name:var(--font-space)] text-white mb-6">
-            Building the future, <br />
-            <span className="text-gradient">one pixel at a time</span>
-          </h3>
+    <section ref={sectionRef} id="about" className="relative section-padding py-32 md:py-48 min-h-[150vh]">
+      <ParallaxLayer speed={50} direction="up" className="absolute -right-20 top-40 opacity-30">
+        <div className="text-[20rem] font-[family-name:var(--font-display)] text-white/[0.02] leading-none select-none">01</div>
+      </ParallaxLayer>
+
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16 lg:gap-24">
+        <div ref={stickyRef} className="lg:col-span-5 lg:h-screen lg:flex lg:items-center">
+          <div className="about-reveal">
+            <SectionHeader
+              number="01"
+              label="About"
+              title="Where code meets"
+              highlight="cinematic craft"
+            />
+            <blockquote className="mt-8 pl-6 border-l border-[#c9a96e]/30">
+              <p className="text-xl md:text-2xl font-[family-name:var(--font-display)] italic text-white/50 leading-relaxed">
+                &ldquo;Every interface is a story waiting to be told.&rdquo;
+              </p>
+            </blockquote>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
-          <div className="about-content space-y-6 text-white/70 leading-relaxed">
-            <p className="text-lg">
-              I&apos;m a Full Stack Software Engineer who thrives at the intersection of 
-              design and engineering. From crafting pixel-perfect React interfaces to 
-              architecting robust Node.js microservices, I handle the full spectrum 
-              of web development.
+        <div ref={contentRef} className="lg:col-span-7 space-y-16">
+          <div className="about-reveal space-y-8 text-white/50 leading-[1.9] text-base md:text-lg font-light">
+            <p>
+              I&apos;m a Full Stack Software Engineer who thrives at the intersection of
+              design and engineering — crafting pixel-perfect React interfaces and
+              architecting robust Node.js microservices with equal passion.
             </p>
             <p>
-              Currently at Hipster Inc, I&apos;m developing scalable spa booking systems 
-              and membership management platforms. Previously at Publiq Studio, I led 
-              frontend development from scratch and pioneered microfrontend architectures 
-              using Module Federation.
+              Currently at <span className="text-[#c9a96e]">Hipster Inc</span>, building scalable
+              spa booking systems. Previously at Publiq Studio, I led frontend development
+              from scratch and pioneered microfrontend architectures using Module Federation.
             </p>
             <p>
-              My passion lies in creating immersive digital experiences—whether that&apos;s 
-              through 3D web technologies, smooth animations, or highly optimized backend 
-              systems that scale effortlessly.
+              My obsession lies in immersive digital experiences — 3D web technologies,
+              scroll-driven narratives, and backend systems that scale without breaking a sweat.
             </p>
           </div>
 
-          <div className="about-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {highlights.map((item, index) => (
+          <div className="about-reveal grid sm:grid-cols-2 gap-px bg-white/[0.04] rounded-2xl overflow-hidden">
+            {highlights.map((item) => (
               <div
-                key={index}
-                className="about-card glass p-6 rounded-2xl hover:bg-white/10 transition-all duration-300 group"
+                key={item.label}
+                className="group p-8 bg-[#0c0c12]/80 hover:bg-[#0c0c12] transition-all duration-500"
               >
-                <div className="text-blue-400 mb-3 group-hover:scale-110 transition-transform">
-                  {item.icon}
+                <div className="text-[10px] uppercase tracking-[0.3em] text-[#c9a96e]/50 mb-3">
+                  {item.label}
                 </div>
-                <div className="text-sm text-white/50 mb-1">{item.label}</div>
-                <div className="text-white font-semibold">{item.value}</div>
+                <div className="text-xl font-[family-name:var(--font-display)] text-[#f5f0e8] group-hover:text-[#c9a96e] transition-colors">
+                  {item.value}
+                </div>
+                <div className="text-sm text-white/25 mt-1">{item.sub}</div>
               </div>
             ))}
           </div>

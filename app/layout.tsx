@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Cormorant_Garamond, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Navbar } from "./components/Navbar";
 import { CustomCursor } from "./components/CustomCursor";
+import { Preloader } from "./components/Preloader";
+import { ScrollProgress } from "./components/ScrollProgress";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ["latin"], 
-  variable: "--font-space" 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
+});
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -30,11 +38,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${cormorant.variable} font-sans`}>
         <Providers>
+          <Preloader />
+          <ScrollProgress />
+          <div className="film-grain" aria-hidden="true" />
+          <div className="film-vignette" aria-hidden="true" />
+          <div className="letterbox-top" aria-hidden="true" />
+          <div className="letterbox-bottom" aria-hidden="true" />
           <CustomCursor />
           <Navbar />
-          <main>{children}</main>
+          <main className="relative">{children}</main>
         </Providers>
       </body>
     </html>
