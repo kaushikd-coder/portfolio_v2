@@ -44,7 +44,7 @@ export function Contact() {
   };
 
   return (
-    <section ref={sectionRef} id="contact" className="relative section-padding py-32 md:py-48 min-h-screen flex items-center overflow-hidden">
+    <section ref={sectionRef} id="contact" className="section-orbit relative section-padding py-32 md:py-48 min-h-screen flex items-center overflow-hidden lg:pr-56" style={{ "--planet-color": "#fde68a" } as React.CSSProperties}>
       <ParallaxLayer speed={60} direction="down" className="absolute -left-20 bottom-0">
         <div className="text-[16rem] font-[family-name:var(--font-display)] text-white/[0.015] leading-none select-none">
           Fin

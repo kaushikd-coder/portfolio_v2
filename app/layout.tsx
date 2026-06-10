@@ -42,10 +42,8 @@ export default function RootLayout({
         <Providers>
           <Preloader />
           <ScrollProgress />
-          <div className="film-grain" aria-hidden="true" />
-          <div className="film-vignette" aria-hidden="true" />
-          <div className="letterbox-top" aria-hidden="true" />
-          <div className="letterbox-bottom" aria-hidden="true" />
+          <div className="space-grain" aria-hidden="true" />
+          <div className="space-vignette" aria-hidden="true" />
           <CustomCursor />
           <Navbar />
           <main className="relative">{children}</main>

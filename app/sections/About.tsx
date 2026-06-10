@@ -56,7 +56,7 @@ export function About() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="relative section-padding py-32 md:py-48 min-h-[150vh]">
+    <section ref={sectionRef} id="about" className="section-orbit relative section-padding py-32 md:py-48 min-h-[150vh] lg:pr-56" style={{ "--planet-color": "#9ca3af" } as React.CSSProperties}>
       <ParallaxLayer speed={50} direction="up" className="absolute -right-20 top-40 opacity-30">
         <div className="text-[20rem] font-[family-name:var(--font-display)] text-white/[0.02] leading-none select-none">01</div>
       </ParallaxLayer>

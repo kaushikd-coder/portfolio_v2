@@ -97,7 +97,7 @@ export function Experience() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="experience" className="relative overflow-hidden">
+    <section ref={sectionRef} id="experience" className="section-orbit relative overflow-hidden lg:pr-56" style={{ "--planet-color": "#c1440e" } as React.CSSProperties}>
       <div className="section-padding py-24 md:py-32">
         <SectionHeader
           number="02"

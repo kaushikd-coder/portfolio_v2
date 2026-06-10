@@ -102,7 +102,8 @@ export function Skills() {
     <section
       ref={sectionRef}
       id="skills"
-      className="section-padding py-32 md:py-48 relative overflow-hidden"
+      className="section-orbit section-padding py-32 md:py-48 relative overflow-hidden lg:pr-56"
+      style={{ "--planet-color": "#2563eb" } as React.CSSProperties}
     >
       <ParallaxLayer speed={40} direction="up" className="absolute -right-10 top-20 pointer-events-none">
         <span className="text-[14rem] font-[family-name:var(--font-display)] text-white/[0.02] leading-none select-none">

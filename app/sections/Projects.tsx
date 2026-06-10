@@ -105,7 +105,7 @@ export function Projects() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="projects" className="section-padding py-32 md:py-48">
+    <section ref={sectionRef} id="projects" className="section-orbit section-padding py-32 md:py-48 lg:pr-56" style={{ "--planet-color": "#d97706" } as React.CSSProperties}>
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           number="04"

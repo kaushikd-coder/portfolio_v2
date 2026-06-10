@@ -2,120 +2,76 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ParallaxLayer } from "../components/ParallaxLayer";
-
-gsap.registerPlugin(ScrollTrigger);
+import { CELESTIAL_BODIES } from "../lib/planets";
 
 export function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const bgTextRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 2 });
 
-      tl.fromTo(".hero-line", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: "power4.out" })
-        .fromTo(".hero-meta", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, stagger: 0.1, ease: "power3.out" }, "-=0.6")
-        .fromTo(".hero-cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, "-=0.4")
-        .fromTo(".hero-scroll", { opacity: 0 }, { opacity: 1, duration: 0.8 }, "-=0.2");
-
-      if (bgTextRef.current) {
-        gsap.to(bgTextRef.current, {
-          y: 200,
-          ease: "none",
-          scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1.5 },
-        });
-      }
-
-      gsap.to(".hero-content", {
-        y: -80,
-        opacity: 0.3,
-        ease: "none",
-        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 1 },
-      });
+      tl.fromTo(".hero-line", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.1, ease: "power4.out" })
+        .fromTo(".hero-meta", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.08 }, "-=0.5")
+        .fromTo(".hero-scroll", { opacity: 0 }, { opacity: 1, duration: 0.5 }, "-=0.2");
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section
-      ref={heroRef}
-      id="hero"
-      className="relative min-h-screen flex flex-col justify-end pb-20 md:pb-28 section-padding overflow-hidden"
-    >
-      <ParallaxLayer speed={40} direction="down" className="absolute top-32 right-0 md:right-20">
-        <div className="w-64 h-64 md:w-96 md:h-96 rounded-full bg-[#7c6aed]/[0.04] blur-3xl" />
-      </ParallaxLayer>
-
-      <div ref={bgTextRef} className="parallax-bg-text top-1/4 -left-10 md:left-10">
-        ENGINEER
-      </div>
-
-      <div className="hero-content relative z-10 max-w-7xl mx-auto w-full">
-        <div className="hero-meta flex items-center gap-6 mb-8 md:mb-12">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[10px] uppercase tracking-[0.35em] text-white/40 font-mono">
-              Available Worldwide
-            </span>
-          </div>
-          <div className="h-px flex-1 max-w-[120px] bg-gradient-to-r from-[#c9a96e]/30 to-transparent" />
-          <span className="text-[10px] font-mono text-white/20">2026</span>
+    <section ref={heroRef} id="hero" className="relative min-h-screen flex items-center section-padding overflow-hidden z-10 pointer-events-none">
+      <div className="hero-panel relative w-full max-w-xl pt-28 pb-24 pointer-events-none">
+        <div className="hero-meta flex items-center gap-3 mb-8">
+          <span className="px-2 py-1 rounded border border-[#ff9500]/20 bg-[#ff9500]/5 text-[9px] font-mono uppercase tracking-[0.35em] text-[#ffaa44]">
+            Solar System Online
+          </span>
+          <span className="text-[10px] font-mono text-white/25 tracking-widest">5 WORLDS</span>
         </div>
 
-        <h1 className="mb-8 md:mb-12">
-          <span className="hero-line block text-[clamp(3.5rem,12vw,10rem)] font-[family-name:var(--font-display)] leading-[0.9] text-[#f5f0e8]">
-            Kaushik
+        <h1 className="mb-6">
+          <span className="hero-line block text-[clamp(2.5rem,7vw,4.5rem)] font-[family-name:var(--font-space)] font-medium leading-[1.05] text-white tracking-tight">
+            Kaushik Das
           </span>
-          <span className="hero-line block text-[clamp(3.5rem,12vw,10rem)] font-[family-name:var(--font-display)] italic leading-[0.9] text-shimmer">
-            Das
+          <span className="hero-line block text-sm md:text-base font-mono text-[#60a5fa]/70 mt-4 tracking-wide">
+            Full Stack Engineer · Orbital Architect
           </span>
         </h1>
 
-        <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-end">
-          <div className="md:col-span-7">
-            <p className="hero-line text-lg md:text-xl text-white/40 leading-relaxed max-w-xl font-light">
-              Full Stack Engineer crafting cinematic digital experiences —
-              from immersive frontends to bulletproof backend architectures.
-            </p>
-          </div>
+        <p className="hero-line text-base text-white/40 leading-relaxed mb-10 max-w-md font-light">
+          Click the Sun or any planet in the solar system to enter its world — each celestial body
+          holds a different chapter of my journey, with its own atmosphere and weather.
+        </p>
 
-          <div className="md:col-span-5 flex flex-col gap-6">
-            <div className="hero-meta grid grid-cols-3 gap-4 border-t border-white/[0.06] pt-6">
-              {[
-                { val: "3+", label: "Years" },
-                { val: "15+", label: "Projects" },
-                { val: "9.68", label: "CGPA" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <div className="text-2xl md:text-3xl font-[family-name:var(--font-display)] text-[#c9a96e]">{s.val}</div>
-                  <div className="text-[10px] uppercase tracking-widest text-white/25 mt-1">{s.label}</div>
-                </div>
-              ))}
+        <div className="hero-meta grid grid-cols-2 gap-2 mb-10 max-w-sm">
+          {CELESTIAL_BODIES.map((b) => (
+            <div key={b.id} className="flex items-center gap-2 px-2 py-1.5">
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ background: b.color, boxShadow: `0 0 6px ${b.color}66` }} />
+              <span className="text-[9px] font-mono text-white/30 tracking-wide">
+                {b.name} · {b.sectionLabel}
+              </span>
             </div>
+          ))}
+        </div>
 
-            <div className="hero-cta flex flex-wrap gap-4">
-              <a href="#projects" className="btn-cinema-primary" data-cursor-hover data-cursor-text="Explore">
-                <span className="relative z-10">View Work</span>
-              </a>
-              <a href="#contact" className="btn-cinema" data-cursor-hover data-cursor-text="Connect">
-                <span className="relative z-10">Get in Touch</span>
-              </a>
+        <div className="hero-meta grid grid-cols-3 gap-4 py-5 border-y border-white/[0.04] max-w-sm">
+          {[
+            { val: "3+", label: "Years" },
+            { val: "15+", label: "Projects" },
+            { val: "9.68", label: "CGPA" },
+          ].map((s) => (
+            <div key={s.label}>
+              <div className="text-xl font-mono text-[#ffaa44]">{s.val}</div>
+              <div className="text-[8px] uppercase tracking-[0.3em] text-white/20 mt-1">{s.label}</div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
 
-      <a
-        href="#about"
-        className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-white/20 hover:text-[#c9a96e]/60 transition-colors"
-        data-cursor-hover
-      >
-        <span className="text-[9px] uppercase tracking-[0.4em] font-mono">Scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-[#c9a96e]/40 to-transparent animate-pulse" />
-      </a>
+      <div className="hero-scroll absolute bottom-10 left-8 flex items-center gap-3 text-white/20">
+        <span className="text-[8px] uppercase tracking-[0.4em] font-mono">Click a planet to begin</span>
+        <div className="w-8 h-px bg-gradient-to-r from-[#60a5fa]/40 to-transparent" />
+      </div>
     </section>
   );
 }
