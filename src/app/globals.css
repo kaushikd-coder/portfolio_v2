@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #faf7f0;
+  --color-elevated: #ffffff;
+  --color-foreground: #1c1917;
+  --color-muted: #78716c;
+  --color-accent: #b45309;
+  --color-accent-soft: #d97706;
+  --color-accent-2: #2f8f6f;
+  --color-line: #e7e2d8;
+  --color-card: #fffdf8;
+
+  --font-display: var(--font-display), serif;
+  --font-body: var(--font-body), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: initial;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+/* Static warm ambience — no animation, no canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 10%, rgba(47, 143, 111, 0.07), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 5% 85%, rgba(180, 83, 9, 0.06), transparent 50%),
+    linear-gradient(180deg, #fffdf8 0%, #faf7f0 50%, #f5efe3 100%);
+}
+
+::selection {
+  background: rgba(180, 83, 9, 0.25);
+  color: var(--color-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0ebe0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6cfc0;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b0a0;
+}
+
+.paper-card {
+  border-radius: 20px;
+  border: 1px solid var(--color-line);
+  background: var(--color-elevated);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04), 0 12px 32px rgba(120, 96, 40, 0.06);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s var(--ease-out-expo);
+}
+
+.paper-card:hover {
+  border-color: rgba(180, 83, 9, 0.35);
+  box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06), 0 20px 48px rgba(120, 96, 40, 0.1);
+  transform: translateY(-2px);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-line), transparent);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee 42s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
 }
