@@ -1,63 +1,55 @@
 import Reveal from "@/components/Reveal";
-import { Badge } from "@/components/ui/badge";
-import { skillGroups, marqueeSkills } from "@/lib/data";
+import SkillMarquee from "@/components/SkillMarquee";
+import SkillBentoCard from "@/components/SkillBentoCard";
+import { skillGroups } from "@/lib/data";
 
-function MarqueeRow({ reverse = false }: { reverse?: boolean }) {
-  const items = [...marqueeSkills, ...marqueeSkills];
-  return (
-    <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-      <div
-        className={`flex shrink-0 items-center gap-6 pr-6 ${
-          reverse ? "animate-marquee-reverse" : "animate-marquee"
-        }`}
-      >
-        {items.map((skill, i) => (
-          <span
-            key={`${skill}-${i}`}
-            className="font-mono text-sm whitespace-nowrap text-muted/60"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+const bentoLayout = [
+  "md:col-span-1",
+  "md:col-span-2",
+  "md:col-span-1",
+  "md:col-span-2",
+  "md:col-span-2 lg:col-span-3",
+];
 
 export default function Skills() {
   return (
-    <section id="skills" className="border-b border-line py-20 md:py-28">
-      <div className="px-6 md:px-10">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <p className="section-label mb-8">Capabilities</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h2 className="font-display text-3xl font-semibold md:text-4xl">
-              Tools I use to ship fast.
-            </h2>
-          </Reveal>
-        </div>
-      </div>
+    <section id="skills" className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+      <span className="section-index" aria-hidden>
+        03
+      </span>
 
-      <Reveal className="mt-12">
-        <MarqueeRow />
-        <div className="mt-3">
-          <MarqueeRow reverse />
-        </div>
-      </Reveal>
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <p className="section-label mb-8">Capabilities</p>
+        </Reveal>
 
-      <div className="mt-16 px-6 md:px-10">
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+        <Reveal delay={0.08}>
+          <h2 className="font-display max-w-2xl text-3xl font-semibold text-foreground md:text-4xl">
+            The stack behind{" "}
+            <span className="italic text-accent">every ship.</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.12}>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+            From typed frontends to hardened APIs — tools I reach for when speed and
+            reliability both matter.
+          </p>
+        </Reveal>
+
+        <Reveal delay={0.16} className="mt-12">
+          <SkillMarquee />
+        </Reveal>
+
+        <div className="mt-12 grid gap-4 md:grid-cols-3 md:gap-5">
           {skillGroups.map((group, i) => (
-            <Reveal key={group.title} delay={i * 0.04} className="border-t border-line pt-8">
-              <h3 className="font-display text-xl font-semibold">{group.title}</h3>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <Badge key={item}>{item}</Badge>
-                ))}
-              </div>
-            </Reveal>
+            <SkillBentoCard
+              key={group.title}
+              title={group.title}
+              items={group.items}
+              className={bentoLayout[i]}
+              delay={i * 0.05}
+            />
           ))}
         </div>
       </div>

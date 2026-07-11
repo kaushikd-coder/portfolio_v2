@@ -2,30 +2,71 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Logo from "@/components/Logo";
 
 export default function Preloader() {
   const [done, setDone] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDone(true), 900);
-    return () => clearTimeout(timer);
+    const start = performance.now();
+    const duration = 1100;
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const next = Math.min(100, Math.round((elapsed / duration) * 100));
+      setProgress(next);
+      if (elapsed < duration) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => setDone(true), 180);
+      }
+    };
+
+    const frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
     <AnimatePresence>
       {!done && (
         <motion.div
-          className="fixed inset-0 z-[110] flex items-center justify-center bg-background"
-          exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-background"
+          exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
         >
-          <motion.p
-            className="font-display text-2xl text-foreground md:text-3xl"
-            initial={{ opacity: 0, y: 8 }}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            Kaushik <span className="italic text-accent">Das</span>
+            <Logo size="lg" showName={false} />
+          </motion.div>
+
+          <motion.p
+            className="mt-3 font-mono text-[10px] tracking-[0.35em] text-muted uppercase"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.15, duration: 0.4 }}
+          >
+            Full Stack Engineer
           </motion.p>
+
+          <div className="mt-10 h-px w-40 overflow-hidden bg-line">
+            <motion.div
+              className="h-full bg-accent"
+              style={{ width: `${progress}%` }}
+              transition={{ duration: 0.1 }}
+            />
+          </div>
+
+          <motion.span
+            className="mt-3 font-mono text-[10px] text-muted"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            {progress}%
+          </motion.span>
         </motion.div>
       )}
     </AnimatePresence>

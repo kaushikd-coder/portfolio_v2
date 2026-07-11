@@ -22,6 +22,10 @@ html {
   scroll-behavior: initial;
 }
 
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -42,17 +46,29 @@ body {
   overflow-x: clip;
 }
 
-/* Static warm ambience — no animation, no canvas */
+/* Warm ambient layers */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background:
     radial-gradient(ellipse 80% 60% at 90% 10%, rgba(47, 143, 111, 0.07), transparent 55%),
     radial-gradient(ellipse 70% 50% at 5% 85%, rgba(180, 83, 9, 0.06), transparent 50%),
     linear-gradient(180deg, #fffdf8 0%, #faf7f0 50%, #f5efe3 100%);
+}
+
+/* Subtle film grain for tactile depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 ::selection {
@@ -107,6 +123,91 @@ body::before {
   background: linear-gradient(90deg, var(--color-line), transparent);
 }
 
+.section-index {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-foreground);
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skills-marquee-band {
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(120, 96, 40, 0.05);
+}
+
+.magnetic-btn {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.magnetic-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.project-visual {
+  background: linear-gradient(135deg, #fffdf8 0%, #f5efe3 100%);
+}
+
+.project-visual-booking {
+  background:
+    radial-gradient(circle at 25% 60%, rgba(47, 143, 111, 0.18), transparent 55%),
+    radial-gradient(circle at 75% 30%, rgba(180, 83, 9, 0.14), transparent 45%),
+    linear-gradient(160deg, #f8f4ea, #fffdf8);
+}
+
+.project-visual-mfe {
+  background:
+    radial-gradient(circle at 60% 40%, rgba(180, 83, 9, 0.16), transparent 50%),
+    radial-gradient(circle at 20% 70%, rgba(47, 143, 111, 0.12), transparent 40%),
+    linear-gradient(200deg, #faf6ee, #fffdf8);
+}
+
+.project-visual-payments {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(180, 83, 9, 0.2), transparent 60%),
+    linear-gradient(180deg, #fffdf8, #f5efe3);
+}
+
+.project-visual-ops {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(47, 143, 111, 0.14), transparent 45%),
+    linear-gradient(135deg, #f5efe3, #fffdf8);
+}
+
+.project-visual-vendor {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(180, 83, 9, 0.12), transparent 55%),
+    radial-gradient(circle at 15% 80%, rgba(47, 143, 111, 0.1), transparent 40%),
+    linear-gradient(170deg, #faf7f0, #fffdf8);
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -128,5 +229,13 @@ body::before {
   .animate-marquee,
   .animate-marquee-reverse {
     animation: none;
+  }
+
+  .magnetic-btn:hover {
+    transform: none;
+  }
+
+  body::after {
+    display: none;
   }
 }

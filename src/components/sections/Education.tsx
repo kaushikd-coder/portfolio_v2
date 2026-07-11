@@ -4,7 +4,10 @@ import { education, certifications } from "@/lib/data";
 
 export default function Education() {
   return (
-    <section className="border-b border-line px-6 py-20 md:px-10 md:py-28">
+    <section className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+      <span className="section-index" aria-hidden>
+        05
+      </span>
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="section-label mb-8">Education</p>

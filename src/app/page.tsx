@@ -1,5 +1,7 @@
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
+import CursorSpotlight from "@/components/CursorSpotlight";
+import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -13,6 +15,8 @@ export default function Home() {
   return (
     <SmoothScroll>
       <Preloader />
+      <ScrollProgress />
+      <CursorSpotlight />
       <Navbar />
       <main className="relative">
         <Hero />

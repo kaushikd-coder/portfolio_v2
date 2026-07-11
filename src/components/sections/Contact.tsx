@@ -10,7 +10,10 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="px-6 py-20 md:px-10 md:py-28">
+    <section id="contact" className="relative px-6 py-20 md:px-10 md:py-28">
+      <span className="section-index" aria-hidden>
+        06
+      </span>
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="section-label mb-8">Contact</p>

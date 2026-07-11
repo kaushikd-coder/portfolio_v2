@@ -1,16 +1,26 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { profile, stats } from "@/lib/data";
+import RotatingWords from "@/components/RotatingWords";
+import SmoothLink from "@/components/SmoothLink";
+
+const HeroScene = dynamic(() => import("@/components/HeroScene"), {
+  ssr: false,
+  loading: () => null,
+});
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative border-b border-line px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24"
+      className="relative overflow-hidden border-b border-line px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24"
     >
-      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
+      <HeroScene />
+
+      <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
         <div>
           <motion.p
             className="section-label mb-6"
@@ -29,7 +39,8 @@ export default function Hero() {
           >
             Building reliable systems
             <br />
-            <span className="italic text-accent">that scale.</span>
+            <span className="text-foreground">that </span>
+            <RotatingWords />
           </motion.h1>
 
           <motion.p
@@ -48,19 +59,19 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.9, duration: 0.6 }}
           >
-            <a
+            <SmoothLink
               href="#work"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="magnetic-btn inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-white transition-[transform,box-shadow] hover:shadow-[0_8px_28px_rgba(180,83,9,0.35)]"
             >
               View my work
               <ArrowRight className="size-4" />
-            </a>
-            <a
+            </SmoothLink>
+            <SmoothLink
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-elevated px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40"
+              className="magnetic-btn inline-flex items-center gap-2 rounded-full border border-line bg-elevated/80 px-6 py-3 text-sm font-medium text-foreground backdrop-blur-sm transition-[border-color,transform] hover:border-accent/40"
             >
               Get in touch
-            </a>
+            </SmoothLink>
           </motion.div>
 
           <motion.div
@@ -69,7 +80,10 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ delay: 1.05, duration: 0.5 }}
           >
-            <span className="size-2 rounded-full bg-accent-2" />
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-2 opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent-2" />
+            </span>
             Open to opportunities
             <span className="text-line">·</span>
             <MapPin className="size-3.5" />
@@ -78,11 +92,15 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className="paper-card p-8 md:p-10"
+          className="paper-card relative overflow-hidden p-8 md:p-10"
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.85, duration: 0.7 }}
         >
+          <div
+            className="pointer-events-none absolute -right-8 -top-8 size-32 rounded-full bg-accent/8 blur-2xl"
+            aria-hidden
+          />
           <p className="font-mono text-xs tracking-widest text-muted uppercase">
             At a glance
           </p>

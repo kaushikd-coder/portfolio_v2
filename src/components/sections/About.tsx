@@ -4,7 +4,10 @@ import { profile, stats } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" className="border-b border-line px-6 py-20 md:px-10 md:py-28">
+    <section id="about" className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+      <span className="section-index" aria-hidden>
+        01
+      </span>
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="section-label mb-8">About</p>
