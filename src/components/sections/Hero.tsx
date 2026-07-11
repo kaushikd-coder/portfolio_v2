@@ -16,6 +16,7 @@ export default function Hero() {
   return (
     <section
       id="top"
+      tabIndex={-1}
       className="relative overflow-hidden border-b border-line px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24"
     >
       <HeroScene />

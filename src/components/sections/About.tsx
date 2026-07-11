@@ -4,7 +4,7 @@ import { profile, stats } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+    <section id="about" tabIndex={-1} className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
       <span className="section-index" aria-hidden>
         01
       </span>

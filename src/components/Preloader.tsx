@@ -11,20 +11,30 @@ export default function Preloader() {
   useEffect(() => {
     const start = performance.now();
     const duration = 1100;
+    let frameId = 0;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
 
     const tick = (now: number) => {
+      if (cancelled) return;
       const elapsed = now - start;
       const next = Math.min(100, Math.round((elapsed / duration) * 100));
       setProgress(next);
       if (elapsed < duration) {
-        requestAnimationFrame(tick);
+        frameId = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setDone(true), 180);
+        timeoutId = setTimeout(() => {
+          if (!cancelled) setDone(true);
+        }, 180);
       }
     };
 
-    const frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    frameId = requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frameId);
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, []);
 
   return (

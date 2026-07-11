@@ -1,22 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function CursorSpotlight() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     if (prefersReduced || coarse) return;
 
     const onMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      setVisible(true);
+      el.style.setProperty("--spotlight-x", `${e.clientX}px`);
+      el.style.setProperty("--spotlight-y", `${e.clientY}px`);
+      el.style.opacity = "1";
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      el.style.opacity = "0";
+    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
@@ -27,14 +32,14 @@ export default function CursorSpotlight() {
     };
   }, []);
 
-  if (!visible) return null;
-
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[5] transition-opacity duration-300"
+      ref={ref}
+      className="pointer-events-none fixed inset-0 z-[5] opacity-0 transition-opacity duration-300"
       aria-hidden
       style={{
-        background: `radial-gradient(600px circle at ${pos.x}px ${pos.y}px, rgba(180, 83, 9, 0.06), transparent 65%)`,
+        background:
+          "radial-gradient(600px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(180, 83, 9, 0.06), transparent 65%)",
       }}
     />
   );

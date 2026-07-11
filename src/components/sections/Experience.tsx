@@ -4,7 +4,7 @@ import { experience } from "@/lib/data";
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+    <section id="experience" tabIndex={-1} className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
       <span className="section-index" aria-hidden>
         04
       </span>

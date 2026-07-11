@@ -10,7 +10,7 @@ const socials = [
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative px-6 py-20 md:px-10 md:py-28">
+    <section id="contact" tabIndex={-1} className="relative px-6 py-20 md:px-10 md:py-28">
       <span className="section-index" aria-hidden>
         06
       </span>

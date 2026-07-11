@@ -4,10 +4,13 @@ export default function Logo({
   className,
   showName = false,
   size = "md",
+  decorative = false,
 }: {
   className?: string;
   showName?: boolean;
   size?: "sm" | "md" | "lg";
+  /** When true, hide from assistive tech (parent link supplies the name). */
+  decorative?: boolean;
 }) {
   const markSize = size === "sm" ? 32 : size === "lg" ? 52 : 38;
 
@@ -19,8 +22,9 @@ export default function Logo({
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        aria-label="Kaushik Das"
-        role="img"
+        aria-hidden={decorative || undefined}
+        aria-label={decorative ? undefined : "Kaushik Das"}
+        role={decorative ? undefined : "img"}
         className="shrink-0"
       >
         <rect

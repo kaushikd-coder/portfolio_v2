@@ -7,17 +7,33 @@ const words = ["scale.", "ship.", "perform."];
 
 export default function RotatingWords() {
   const [index, setIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+
+    if (mq.matches) return;
+
     const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), 2800);
     return () => clearInterval(timer);
   }, []);
 
+  if (reducedMotion) {
+    return (
+      <span className="italic text-accent">
+        {words[0]}
+      </span>
+    );
+  }
+
   return (
     <span className="relative inline-flex min-w-[9.5ch] italic text-accent">
+      <span className="sr-only">scale, ship, perform</span>
       <AnimatePresence mode="wait">
         <motion.span
           key={words[index]}
+          aria-hidden
           initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}

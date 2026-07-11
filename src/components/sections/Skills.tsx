@@ -13,7 +13,7 @@ const bentoLayout = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+    <section id="skills" tabIndex={-1} className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
       <span className="section-index" aria-hidden>
         03
       </span>

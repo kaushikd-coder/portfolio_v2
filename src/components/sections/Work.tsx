@@ -7,7 +7,7 @@ import { projects } from "@/lib/data";
 
 export default function Work() {
   return (
-    <section id="work" className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
+    <section id="work" tabIndex={-1} className="relative border-b border-line px-6 py-20 md:px-10 md:py-28">
       <span className="section-index" aria-hidden>
         02
       </span>
