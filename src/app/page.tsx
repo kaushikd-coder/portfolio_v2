@@ -18,7 +18,7 @@ export default function Home() {
       <ScrollProgress />
       <CursorSpotlight />
       <Navbar />
-      <main className="relative">
+      <main className="relative z-[1]">
         <Hero />
         <About />
         <Work />

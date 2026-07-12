@@ -1,27 +1,21 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { ArrowRight, MapPin } from "lucide-react";
 import { profile, stats } from "@/lib/data";
 import RotatingWords from "@/components/RotatingWords";
 import SmoothLink from "@/components/SmoothLink";
-
-const HeroScene = dynamic(() => import("@/components/HeroScene"), {
-  ssr: false,
-  loading: () => null,
-});
+import AmbientBackdrop from "@/components/AmbientBackdrop";
 
 export default function Hero() {
   return (
     <section
       id="top"
       tabIndex={-1}
-      className="relative overflow-hidden border-b border-line px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24"
+      className="relative isolate min-h-[100dvh] border-b border-line px-6 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24"
     >
-      <HeroScene />
-
-      <div className="relative mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
+      <AmbientBackdrop />
+      <div className="relative z-[1] mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16">
         <div>
           <motion.p
             className="section-label mb-6"
