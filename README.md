@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kaushik Das — Portfolio
 
-## Getting Started
+A cream-toned editorial developer portfolio built from my resume with Next.js, Tailwind CSS, and Motion.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, Turbopack)
+- **Tailwind CSS v4** — design tokens via `@theme`
+- **Motion** — section reveals and preloader
+- **Lenis** — smooth scrolling
+- **Playfair Display + Inter** — editorial typography
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/data.ts` — resume content (profile, experience, skills, education, projects)
+- `src/components/sections/` — page sections (Hero, About, Work, Skills, Experience, Education, Contact)
 
-## Learn More
+## Customizing
 
-To learn more about Next.js, take a look at the following resources:
+- **Links**: update LinkedIn / GitHub URLs in `src/lib/data.ts`
+- **Colors**: tweak tokens in `src/app/globals.css` under `@theme`
+- **Fonts**: swap Playfair / Inter in `src/app/layout.tsx`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Graphify
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project includes a Graphify knowledge graph rule (`.cursor/rules/graphify.mdc`). Regenerate after code changes:
 
-## Deploy on Vercel
+```bash
+python -m graphify update .
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+View the interactive graph at `graphify-out/graph.html`.

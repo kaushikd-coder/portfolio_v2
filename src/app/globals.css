@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #faf7f0;
+  --color-elevated: #ffffff;
+  --color-foreground: #1c1917;
+  --color-muted: #78716c;
+  --color-accent: #b45309;
+  --color-accent-soft: #d97706;
+  --color-accent-2: #2f8f6f;
+  --color-line: #e7e2d8;
+  --color-card: #fffdf8;
+
+  --font-display: var(--font-display), serif;
+  --font-body: var(--font-body), sans-serif;
+  --font-mono: var(--font-mono), monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: initial;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+/* Base cream canvas — hero ambient detail lives in AmbientBackdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fffdf8 0%, #faf7f0 55%, #f5efe3 100%);
+}
+
+/* Subtle film grain for tactile depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Subtle film grain for tactile depth */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+::selection {
+  background: rgba(180, 83, 9, 0.25);
+  color: var(--color-foreground);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0ebe0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6cfc0;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b0a0;
+}
+
+.paper-card {
+  border-radius: 20px;
+  border: 1px solid var(--color-line);
+  background: var(--color-elevated);
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04), 0 12px 32px rgba(120, 96, 40, 0.06);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s var(--ease-out-expo);
+}
+
+.paper-card:hover {
+  border-color: rgba(180, 83, 9, 0.35);
+  box-shadow: 0 4px 12px rgba(28, 25, 23, 0.06), 0 20px 48px rgba(120, 96, 40, 0.1);
+  transform: translateY(-2px);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-line), transparent);
+}
+
+.section-index {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-foreground);
+  opacity: 0.035;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skills-marquee-band {
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(120, 96, 40, 0.05);
+}
+
+.magnetic-btn {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.magnetic-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.project-visual {
+  background: linear-gradient(135deg, #fffdf8 0%, #f5efe3 100%);
+}
+
+.project-visual-booking {
+  background:
+    radial-gradient(circle at 25% 60%, rgba(47, 143, 111, 0.18), transparent 55%),
+    radial-gradient(circle at 75% 30%, rgba(180, 83, 9, 0.14), transparent 45%),
+    linear-gradient(160deg, #f8f4ea, #fffdf8);
+}
+
+.project-visual-mfe {
+  background:
+    radial-gradient(circle at 60% 40%, rgba(180, 83, 9, 0.16), transparent 50%),
+    radial-gradient(circle at 20% 70%, rgba(47, 143, 111, 0.12), transparent 40%),
+    linear-gradient(200deg, #faf6ee, #fffdf8);
+}
+
+.project-visual-payments {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(180, 83, 9, 0.2), transparent 60%),
+    linear-gradient(180deg, #fffdf8, #f5efe3);
+}
+
+.project-visual-ops {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(47, 143, 111, 0.14), transparent 45%),
+    linear-gradient(135deg, #f5efe3, #fffdf8);
+}
+
+.project-visual-vendor {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(180, 83, 9, 0.12), transparent 55%),
+    radial-gradient(circle at 15% 80%, rgba(47, 143, 111, 0.1), transparent 40%),
+    linear-gradient(170deg, #faf7f0, #fffdf8);
+}
+
+
+.ambient-backdrop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  min-height: 100%;
+  margin-left: -50vw;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-seal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-seal--top {
+  top: 0;
+  height: clamp(300px, 40dvh, 560px);
+  background: linear-gradient(
+    180deg,
+    rgba(217, 119, 6, 0.12) 0%,
+    rgba(180, 83, 9, 0.05) 38%,
+    transparent 100%
+  );
+}
+
+.ambient-seal--bottom {
+  bottom: 0;
+  height: clamp(340px, 44dvh, 600px);
+  background: linear-gradient(
+    0deg,
+    rgba(47, 143, 111, 0.11) 0%,
+    rgba(47, 143, 111, 0.05) 42%,
+    transparent 100%
+  );
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+}
+
+.ambient-orb--amber {
+  top: -22%;
+  right: -12%;
+  width: 82vw;
+  max-width: none;
+  height: 90vh;
+  max-height: none;
+  background: radial-gradient(
+    circle,
+    rgba(180, 83, 9, 0.14) 0%,
+    rgba(217, 119, 6, 0.06) 42%,
+    transparent 68%
+  );
+  animation: ambient-drift-amber 24s ease-in-out infinite alternate;
+}
+
+.ambient-orb--teal {
+  bottom: -12%;
+  left: -18%;
+  width: 68vw;
+  max-width: none;
+  height: 75vh;
+  max-height: none;
+  background: radial-gradient(
+    circle,
+    rgba(47, 143, 111, 0.12) 0%,
+    rgba(47, 143, 111, 0.05) 48%,
+    transparent 70%
+  );
+  animation: ambient-drift-teal 30s ease-in-out infinite alternate;
+}
+
+.ambient-orb--cream {
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  margin-left: -50vw;
+  margin-top: -50vh;
+  background: radial-gradient(ellipse, rgba(255, 253, 248, 0.7) 0%, transparent 72%);
+  filter: blur(56px);
+  opacity: 0.35;
+  animation: ambient-breathe 16s ease-in-out infinite alternate;
+}
+
+.ambient-mesh {
+  position: absolute;
+  top: -5%;
+  left: -3%;
+  width: 106%;
+  height: 110%;
+  z-index: 1;
+  opacity: 0.58;
+}
+
+.ambient-wave {
+  transform-box: view-box;
+}
+
+.ambient-wave--teal {
+  transform-origin: center bottom;
+  animation: ambient-wave-teal 16s ease-in-out infinite alternate;
+}
+
+.ambient-wave--amber {
+  transform-origin: center top;
+  animation: ambient-wave-amber 24s ease-in-out infinite alternate;
+}
+
+.ambient-rings {
+  fill: none;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ambient-rings--amber {
+  stroke: rgba(180, 83, 9, 0.17);
+  animation: ambient-spin 52s linear infinite;
+}
+
+.ambient-rings--teal {
+  stroke: rgba(47, 143, 111, 0.14);
+  animation: ambient-spin-reverse 64s linear infinite;
+}
+
+.ambient-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.26;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.11) 0.6px, transparent 0.6px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, black 0%, transparent 88%);
+  animation: ambient-dots-float 48s linear infinite;
+}
+
+@keyframes ambient-drift-amber {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-1%, 4%) scale(1.06);
+  }
+}
+
+@keyframes ambient-drift-teal {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(1%, -2%) scale(1.05);
+  }
+}
+
+@keyframes ambient-breathe {
+  from {
+    opacity: 0.28;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 0.42;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ambient-wave-teal {
+  from {
+    transform: translateX(2.5%);
+  }
+  to {
+    transform: translateX(-2.5%);
+  }
+}
+
+@keyframes ambient-wave-amber {
+  from {
+    transform: translateX(-2%);
+  }
+  to {
+    transform: translateX(2%);
+  }
+}
+
+@media (min-width: 1920px) {
+  .ambient-mesh {
+    top: -6%;
+    height: 112%;
+    width: 108%;
+    left: -4%;
+  }
+
+  .ambient-seal--top {
+    height: clamp(360px, 36dvh, 640px);
+  }
+
+  .ambient-seal--bottom {
+    height: clamp(400px, 40dvh, 680px);
+  }
+}
+
+@keyframes ambient-dots-float {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 52px;
+  }
+}
+
+@keyframes ambient-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ambient-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb--amber,
+  .ambient-orb--teal,
+  .ambient-orb--cream,
+  .ambient-wave--teal,
+  .ambient-wave--amber,
+  .ambient-rings--amber,
+  .ambient-rings--teal,
+  .ambient-dots {
+    animation: none;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee 42s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+
+  .magnetic-btn:hover {
+    transform: none;
+  }
+
+  body::after {
+    display: none;
+  }
+}
