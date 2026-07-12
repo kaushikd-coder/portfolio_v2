@@ -57,24 +57,29 @@ function Scene({ active }: { active: boolean }) {
   );
 }
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export default function HeroScene() {
-  const [renderScene, setRenderScene] = useState(false);
-  const [active, setActive] = useState(true);
+  const [renderScene] = useState(() => !prefersReducedMotion());
+  const [active, setActive] = useState(
+    () => typeof document !== "undefined" && document.visibilityState === "visible"
+  );
 
   useEffect(() => {
-    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMq.matches) return;
-
-    setRenderScene(true);
+    if (!renderScene) return;
 
     const updateVisibility = () => {
       setActive(document.visibilityState === "visible");
     };
 
-    updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
     return () => document.removeEventListener("visibilitychange", updateVisibility);
-  }, []);
+  }, [renderScene]);
 
   if (!renderScene) return null;
 

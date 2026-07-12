@@ -5,19 +5,23 @@ import { useEffect, useState } from "react";
 
 const words = ["scale.", "ship.", "perform."];
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export default function RotatingWords() {
   const [index, setIndex] = useState(0);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion] = useState(prefersReducedMotion);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-
-    if (mq.matches) return;
+    if (reducedMotion) return;
 
     const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), 2800);
     return () => clearInterval(timer);
-  }, []);
+  }, [reducedMotion]);
 
   if (reducedMotion) {
     return (
