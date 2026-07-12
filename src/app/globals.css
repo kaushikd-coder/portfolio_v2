@@ -218,6 +218,104 @@ body::after {
 }
 
 
+.hero-scene-wrap {
+  position: absolute;
+  inset: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf8 0%, #faf7f0 55%, #f5efe3 100%);
+}
+
+.hero-scene-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-scene-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(250, 247, 240, 0.98) 0%,
+      rgba(250, 247, 240, 0.92) 22%,
+      rgba(250, 247, 240, 0.45) 42%,
+      rgba(250, 247, 240, 0.12) 58%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(250, 247, 240, 0.55) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(250, 247, 240, 0.5) 100%
+    ),
+    radial-gradient(
+      ellipse 75% 60% at 68% 52%,
+      transparent 30%,
+      rgba(250, 247, 240, 0.35) 100%
+    );
+  pointer-events: none;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.hero-scroll-hint svg {
+  animation: hero-scroll-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-scroll-stage {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent-soft);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-scroll-stage {
+    right: 2.5rem;
+    bottom: 2.25rem;
+  }
+}
+
 .ambient-backdrop {
   position: absolute;
   top: 0;
@@ -460,6 +558,12 @@ body::after {
   .ambient-rings--teal,
   .ambient-dots {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene-wrap canvas {
+    display: none;
   }
 }
 
